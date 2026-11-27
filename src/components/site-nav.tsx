@@ -90,16 +90,41 @@ export function SiteNav() {
             <Menu size={20} />
           </button>
 
-          <a
-            href="#"
-            className={`font-serif text-sm font-semibold tracking-wide transition-opacity duration-300 sm:text-base ${
-              scrolled
-                ? "text-text opacity-100"
-                : "text-white opacity-0 pointer-events-none"
-            }`}
-          >
-            ADASU-KNUST
-          </a>
+          <div className="flex items-center gap-6">
+            <a
+              href="#"
+              className={`font-serif text-sm font-semibold tracking-wide transition sm:text-base ${
+                scrolled ? "text-text" : "text-white"
+              }`}
+            >
+              ADASU<span className="hidden sm:inline">-KNUST</span>
+            </a>
+            <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+              {[
+                { href: "#about", label: "About" },
+                { href: "#outreaches", label: "Outreach" },
+                { href: "#contact", label: "Contact" },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`text-sm font-medium transition hover:text-secondary ${
+                    scrolled ? "text-text-muted" : "text-white/80 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#executives"
+                className={`text-sm font-medium transition hover:text-secondary ${
+                  scrolled ? "text-text-muted" : "text-white/80 hover:text-white"
+                }`}
+              >
+                Executives
+              </a>
+            </nav>
+          </div>
 
           <button
             aria-label="Toggle dark mode"

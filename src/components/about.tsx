@@ -28,7 +28,7 @@ export function About() {
             </p>
           </div>
 
-          <div className="grid gap-px bg-border sm:grid-cols-3 sm:border sm:border-border">
+          <div className="grid gap-px bg-border sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 sm:border sm:border-border">
             {pillars.map((p) => {
               const Icon = icons[p.icon];
               return (
