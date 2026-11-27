@@ -5,7 +5,9 @@ import { Contact } from "@/components/contact";
 import { Executives } from "@/components/executives";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
+import { JoinCta } from "@/components/join-cta";
 import { Outreach } from "@/components/outreach";
+import { Reveal } from "@/components/reveal";
 import { SiteNav } from "@/components/site-nav";
 
 export default function Home() {
@@ -14,10 +16,21 @@ export default function Home() {
       <SiteNav />
       <main>
         <Hero />
-        <About />
-        <Executives />
-        <Outreach />
-        <Contact />
+        <Reveal>
+          <About />
+        </Reveal>
+        <Reveal>
+          <Executives />
+        </Reveal>
+        <Reveal>
+          <Outreach />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
+        <Reveal>
+          <JoinCta />
+        </Reveal>
       </main>
       <Footer />
       <AdasuAI />
