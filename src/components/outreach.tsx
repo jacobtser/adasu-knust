@@ -102,7 +102,9 @@ export function Outreach() {
                 aria-label={`Go to outreach ${i + 1}`}
                 onClick={() => setIndex(i)}
                 className={`h-2.5 rounded-full transition-all ${
-                  i === index ? "w-8 bg-secondary" : "w-2.5 bg-border hover:bg-secondary/50"
+                  i === index
+                    ? "w-8 bg-secondary"
+                    : "w-2.5 bg-border hover:bg-secondary/50"
                 }`}
               />
             ))}

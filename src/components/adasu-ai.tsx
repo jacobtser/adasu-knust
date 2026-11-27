@@ -18,7 +18,10 @@ function escapeHtml(s: string) {
 
 function md(s: string) {
   return s
-    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(
+      /\[([^\]]+)\]\((https?:[^)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
+    )
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 }
 
@@ -47,8 +50,14 @@ function findExec(q: string) {
 }
 
 function matchIntent(raw: string, lastTopic: Topic | null): Topic | null {
-  const q = ` ${raw.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ")} `;
-  if (/^ more | tell me more | what else | anything else | go on /.test(q) && lastTopic?.more) {
+  const q = ` ${raw
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")} `;
+  if (
+    /^ more | tell me more | what else | anything else | go on /.test(q) &&
+    lastTopic?.more
+  ) {
     return { answer: lastTopic.more, chips: lastTopic.chips || DEFAULT_CHIPS };
   }
   let best: Topic | null = null;
@@ -152,7 +161,9 @@ export function AdasuAI() {
       >
         {open ? <X size={24} /> : <Bot size={26} />}
         {!open && badge && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[10px] font-bold">1</span>
+          <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[10px] font-bold">
+            1
+          </span>
         )}
       </button>
 
@@ -160,20 +171,41 @@ export function AdasuAI() {
         role="dialog"
         aria-label="ADASU AI assistant chat"
         className={`fixed bottom-24 right-4 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl transition-all duration-300 sm:right-5 ${
-          open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+          open
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-4 opacity-0"
         }`}
         style={{ height: "min(38rem, calc(100dvh - 7.5rem))" }}
       >
         <div className="flex items-center gap-3 bg-[linear-gradient(135deg,#2c3e50,#3498db)] px-4 py-3 text-white">
-          <Image src="/logo.png" alt="ADASU logo" width={40} height={40} className="rounded-full bg-white p-0.5" />
+          <Image
+            src="/logo.png"
+            alt="ADASU logo"
+            width={40}
+            height={40}
+            className="rounded-full bg-white p-0.5"
+          />
           <div className="min-w-0 flex-1">
             <p className="font-serif font-semibold leading-tight">Adasu AI</p>
             <p className="flex items-center gap-1.5 text-xs text-white/85">
-              <span className="h-2 w-2 rounded-full bg-green-400" /> Online - ADASU KNUST Assistant
+              <span className="h-2 w-2 rounded-full bg-green-400" /> Online - ADASU KNUST
+              Assistant
             </p>
           </div>
-          <button aria-label="Clear chat" onClick={clearChat} className="rounded-full p-2 hover:bg-white/15"><Eraser size={16} /></button>
-          <button aria-label="Close chat" onClick={() => setOpen(false)} className="rounded-full p-2 hover:bg-white/15"><X size={16} /></button>
+          <button
+            aria-label="Clear chat"
+            onClick={clearChat}
+            className="rounded-full p-2 hover:bg-white/15"
+          >
+            <Eraser size={16} />
+          </button>
+          <button
+            aria-label="Close chat"
+            onClick={() => setOpen(false)}
+            className="rounded-full p-2 hover:bg-white/15"
+          >
+            <X size={16} />
+          </button>
         </div>
 
         <div ref={bodyRef} className="flex-1 space-y-3 overflow-y-auto bg-bg p-4">

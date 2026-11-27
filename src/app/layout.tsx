@@ -55,8 +55,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: siteConfig.fullTitle,
-    description:
-      "Empowering Student Voices • Fostering Community • Driving Change.",
+    description: "Empowering Student Voices • Fostering Community • Driving Change.",
     images: ["/logo.png"],
   },
   robots: { index: true, follow: true },

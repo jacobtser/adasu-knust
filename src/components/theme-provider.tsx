@@ -21,12 +21,9 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "light";
-  const saved =
-    localStorage.getItem("adasu-theme") || localStorage.getItem("theme");
+  const saved = localStorage.getItem("adasu-theme") || localStorage.getItem("theme");
   if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -35,8 +32,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const initial = getInitialTheme();
-    setTheme(initial);
     document.documentElement.setAttribute("data-theme", initial);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate theme from client storage/media preference
+    setTheme(initial);
     setMounted(true);
   }, []);
 

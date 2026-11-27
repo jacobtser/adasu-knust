@@ -128,8 +128,8 @@ export function Contact() {
               )}
               {status === "success" && (
                 <p className="inline-flex items-center gap-2 text-green-600 dark:text-green-400">
-                  <CheckCircle2 size={18} /> Thank you for the message! You will hear
-                  from us. O pee nɔ̃́! O mãã nũ wa he.
+                  <CheckCircle2 size={18} /> Thank you for the message! You will hear from
+                  us. O pee nɔ̃́! O mãã nũ wa he.
                 </p>
               )}
               {status === "error" && (

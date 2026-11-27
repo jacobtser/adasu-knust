@@ -20,10 +20,10 @@ export function About() {
           </h2>
           <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-secondary" />
           <p className="mt-6 text-lg leading-8 text-text-muted">
-            The ADA Students Union is the official representative body for all
-            students at tertiary institutions in Ghana. We work tirelessly to
-            ensure students&apos; welfare, organize events, and serve as the
-            bridge between students and a robust future.
+            The ADA Students Union is the official representative body for all students at
+            tertiary institutions in Ghana. We work tirelessly to ensure students&apos;
+            welfare, organize events, and serve as the bridge between students and a
+            robust future.
           </p>
         </div>
 
