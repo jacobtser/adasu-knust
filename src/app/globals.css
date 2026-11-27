@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f7f8fb;
+  --bg-alt: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #eef3f8;
+  --text: #1f2937;
+  --text-muted: #5f6b7a;
+  --primary: #2c3e50;
+  --primary-deep: #1a2530;
+  --secondary: #3498db;
+  --accent: #e74c3c;
+  --gold: #f1c40f;
+  --border: #e5e7eb;
+  --shadow: 0 10px 30px rgba(44, 62, 80, 0.08);
+  --ring: rgba(52, 152, 219, 0.35);
+}
+
+[data-theme="dark"] {
+  --bg: #141922;
+  --bg-alt: #1b2230;
+  --surface: #202938;
+  --surface-muted: #283446;
+  --text: #f3f6fb;
+  --text-muted: #c2ccda;
+  --primary: #dce8f5;
+  --primary-deep: #0d1b2a;
+  --secondary: #5dade2;
+  --accent: #ff7666;
+  --gold: #f4c542;
+  --border: #334155;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --ring: rgba(93, 173, 226, 0.4);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-accent: var(--font-merriweather), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: rgba(52, 152, 219, 0.22);
+  color: var(--text);
+}
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+.section-padding {
+  padding: clamp(4rem, 8vw, 6rem) 0;
+}
+
+.container-shell {
+  width: min(1200px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.glass-card {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
