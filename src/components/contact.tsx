@@ -28,55 +28,56 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="section-padding bg-bg scroll-mt-24">
-      <div className="container-shell">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.24em] text-secondary uppercase">
-              Get in touch
+    <section id="contact" className="scroll-mt-24 bg-bg">
+      <div className="container-shell section-padding">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="text-[11px] font-semibold tracking-[0.32em] text-secondary uppercase">
+              Contact
             </p>
-            <h2 className="mt-4 font-serif text-4xl font-bold tracking-tight text-text sm:text-5xl">
+            <h2 className="mt-5 font-serif text-[clamp(2.2rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-tight text-text">
               Let&apos;s hear from you.
             </h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-text-muted">
-              We&apos;d love to hear from you! Reach out through any of these channels.
+            <p className="mt-6 max-w-md text-lg leading-8 text-text-muted">
+              Questions, partnerships, membership, or support — reach the ADASU-KNUST
+              chapter through any channel below.
             </p>
 
-            <div className="mt-10 space-y-8 border-t border-border pt-8">
-              <div className="flex gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary">
-                  <MapPin size={20} />
-                </div>
+            <div className="mt-12 space-y-8">
+              <div className="flex gap-4 border-t border-border pt-6">
+                <MapPin size={20} className="mt-0.5 shrink-0 text-secondary" />
                 <div>
-                  <p className="font-semibold text-text">Our Location</p>
-                  <p className="mt-1 whitespace-pre-line text-text-muted">
+                  <p className="text-sm font-semibold tracking-wide text-text uppercase">
+                    Location
+                  </p>
+                  <p className="mt-2 whitespace-pre-line text-text-muted">
                     {siteConfig.location}
                   </p>
                 </div>
               </div>
-              <div className="flex gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary">
-                  <Mail size={20} />
-                </div>
+              <div className="flex gap-4 border-t border-border pt-6">
+                <Mail size={20} className="mt-0.5 shrink-0 text-secondary" />
                 <div>
-                  <p className="font-semibold text-text">Email Us</p>
+                  <p className="text-sm font-semibold tracking-wide text-text uppercase">
+                    Email
+                  </p>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="mt-1 inline-block text-secondary hover:underline"
+                    className="mt-2 inline-block text-text-muted hover:text-secondary"
                   >
                     {siteConfig.email}
                   </a>
                 </div>
               </div>
-              <div className="flex gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary">
-                  <Phone size={20} />
-                </div>
+              <div className="flex gap-4 border-t border-border pt-6">
+                <Phone size={20} className="mt-0.5 shrink-0 text-secondary" />
                 <div>
-                  <p className="font-semibold text-text">Call Us</p>
+                  <p className="text-sm font-semibold tracking-wide text-text uppercase">
+                    Phone
+                  </p>
                   <a
                     href={siteConfig.phoneHref}
-                    className="mt-1 inline-block font-medium text-secondary hover:underline"
+                    className="mt-2 inline-block text-text-muted hover:text-secondary"
                   >
                     {siteConfig.phone}
                   </a>
@@ -85,74 +86,84 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="border border-border bg-surface p-6 sm:p-10">
-            <h3 className="font-serif text-2xl font-bold text-text">Send Us a Message</h3>
-            <form onSubmit={onSubmit} className="mt-8 grid gap-5 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-2 block text-sm font-medium text-text">Name</span>
-                <input
-                  name="name"
-                  required
-                  placeholder="Your Name"
-                  className="w-full rounded-xl border border-border bg-bg px-4 py-3 text-text outline-none transition focus:ring-4 focus:ring-ring"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-2 block text-sm font-medium text-text">Email</span>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="Your Email"
-                  className="w-full rounded-xl border border-border bg-bg px-4 py-3 text-text outline-none transition focus:ring-4 focus:ring-ring"
-                />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-2 block text-sm font-medium text-text">Subject</span>
-                <input
-                  name="subject"
-                  placeholder="Subject"
-                  className="w-full rounded-xl border border-border bg-bg px-4 py-3 text-text outline-none transition focus:ring-4 focus:ring-ring"
-                />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-2 block text-sm font-medium text-text">Message</span>
-                <textarea
-                  name="message"
-                  required
-                  rows={5}
-                  placeholder="Your Message"
-                  className="w-full rounded-xl border border-border bg-bg px-4 py-3 text-text outline-none transition focus:ring-4 focus:ring-ring"
-                />
-              </label>
-              <div className="sm:col-span-2 pt-2">
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary-deep px-8 py-3.5 font-semibold text-white transition hover:bg-secondary disabled:opacity-70 dark:bg-secondary dark:hover:bg-accent"
-                >
-                  {status === "loading" && <Loader2 size={18} className="animate-spin" />}
-                  Send Message
-                </button>
-              </div>
-            </form>
+          <div className="lg:col-span-7">
+            <div className="border border-border bg-surface p-7 sm:p-10">
+              <h3 className="font-serif text-2xl font-semibold text-text">
+                Send a message
+              </h3>
+              <form onSubmit={onSubmit} className="mt-8 grid gap-5 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium text-text">Name</span>
+                  <input
+                    name="name"
+                    required
+                    placeholder="Your name"
+                    className="w-full rounded-none border-b border-border bg-transparent px-0 py-3 text-text outline-none transition placeholder:text-text-muted/60 focus:border-secondary"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium text-text">Email</span>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="Your email"
+                    className="w-full rounded-none border-b border-border bg-transparent px-0 py-3 text-text outline-none transition placeholder:text-text-muted/60 focus:border-secondary"
+                  />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="mb-2 block text-sm font-medium text-text">
+                    Subject
+                  </span>
+                  <input
+                    name="subject"
+                    placeholder="Subject"
+                    className="w-full rounded-none border-b border-border bg-transparent px-0 py-3 text-text outline-none transition placeholder:text-text-muted/60 focus:border-secondary"
+                  />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="mb-2 block text-sm font-medium text-text">
+                    Message
+                  </span>
+                  <textarea
+                    name="message"
+                    required
+                    rows={5}
+                    placeholder="Write your message..."
+                    className="w-full resize-y rounded-none border-b border-border bg-transparent px-0 py-3 text-text outline-none transition placeholder:text-text-muted/60 focus:border-secondary"
+                  />
+                </label>
+                <div className="sm:col-span-2 pt-4">
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="inline-flex items-center gap-2 rounded-full bg-primary-deep px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-secondary disabled:opacity-70 dark:bg-secondary dark:hover:bg-accent"
+                  >
+                    {status === "loading" && (
+                      <Loader2 size={18} className="animate-spin" />
+                    )}
+                    Send Message
+                  </button>
+                </div>
+              </form>
 
-            <div className="mt-4 min-h-6 text-sm" aria-live="polite">
-              {status === "loading" && (
-                <p className="text-text-muted">Sending your message...</p>
-              )}
-              {status === "success" && (
-                <p className="inline-flex items-center gap-2 text-green-700 dark:text-green-400">
-                  <CheckCircle2 size={18} /> Thank you for the message! You will hear from
-                  us. O pee nɔ̃́! O mãã nũ wa he.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="inline-flex items-center gap-2 text-red-700 dark:text-red-400">
-                  <AlertCircle size={18} /> There was an error sending your message.
-                  Please try again.
-                </p>
-              )}
+              <div className="mt-5 min-h-6 text-sm" aria-live="polite">
+                {status === "loading" && (
+                  <p className="text-text-muted">Sending your message...</p>
+                )}
+                {status === "success" && (
+                  <p className="inline-flex items-center gap-2 text-green-700 dark:text-green-400">
+                    <CheckCircle2 size={18} /> Thank you for the message! You will hear
+                    from us. O pee nɔ̃́! O mãã nũ wa he.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="inline-flex items-center gap-2 text-red-700 dark:text-red-400">
+                    <AlertCircle size={18} /> There was an error sending your message.
+                    Please try again.
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </div>

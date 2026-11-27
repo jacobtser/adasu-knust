@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { outreachItems } from "@/data/site";
 
@@ -13,101 +13,82 @@ export function Outreach() {
     if (paused || outreachItems.length <= 1) return;
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % outreachItems.length);
-    }, 5000);
+    }, 5500);
     return () => window.clearInterval(id);
   }, [paused]);
 
   const prev = () =>
     setIndex((i) => (i - 1 + outreachItems.length) % outreachItems.length);
   const next = () => setIndex((i) => (i + 1) % outreachItems.length);
+  const item = outreachItems[index];
 
   return (
-    <section id="outreaches" className="section-padding bg-bg-alt scroll-mt-24">
-      <div className="container-shell">
+    <section id="outreaches" className="scroll-mt-24 bg-primary-deep text-[#f4f1ea]">
+      <div className="container-shell section-padding">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.24em] text-secondary uppercase">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.32em] text-[#d4c49a] uppercase">
               Community impact
             </p>
-            <h2 className="mt-4 font-serif text-4xl font-bold tracking-tight text-text sm:text-5xl">
-              Recent outreach programs
+            <h2 className="mt-5 font-serif text-[clamp(2.2rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-tight text-[#fbf8f2]">
+              Work that reaches beyond campus.
             </h2>
           </div>
-          <p className="max-w-md text-base leading-7 text-text-muted">
-            Capturing moments from our impactful community engagement programs across the
-            Ada community.
-          </p>
+          <div className="flex items-center gap-3">
+            <button
+              aria-label="Previous outreach"
+              onClick={prev}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-[#fbf8f2] transition hover:bg-white/10"
+            >
+              <ArrowLeft size={20} />
+            </button>
+            <button
+              aria-label="Next outreach"
+              onClick={next}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-[#fbf8f2] transition hover:bg-white/10"
+            >
+              <ArrowRight size={20} />
+            </button>
+          </div>
         </div>
 
         <div
-          className="relative mt-12"
+          className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="overflow-hidden">
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${index * 100}%)` }}
-            >
-              {outreachItems.map((item) => (
-                <div key={item.title} className="w-full shrink-0">
-                  <article className="grid overflow-hidden border border-border bg-surface lg:grid-cols-[1.15fr_0.85fr]">
-                    <div className="relative min-h-[18rem] sm:min-h-[24rem] lg:min-h-[32rem]">
-                      <Image
-                        src={item.image}
-                        alt={item.alt}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 1024px) 100vw, 60vw"
-                      />
-                    </div>
-                    <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
-                      <p className="text-xs font-semibold tracking-[0.2em] text-secondary uppercase">
-                        {item.date}
-                      </p>
-                      <h3 className="mt-4 font-serif text-3xl font-bold leading-tight text-text sm:text-4xl">
-                        {item.title}
-                      </h3>
-                      <p className="mt-5 max-w-xl text-lg leading-8 text-text-muted">
-                        {item.description}
-                      </p>
-                      <div className="mt-8 flex items-center gap-2 text-sm text-text-muted">
-                        <MapPin size={17} className="text-secondary" />
-                        <span>{item.location}</span>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              ))}
-            </div>
+          <div className="relative min-h-[20rem] overflow-hidden sm:min-h-[28rem] lg:col-span-7 lg:min-h-[34rem]">
+            <Image
+              src={item.image}
+              alt={item.alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 58vw"
+            />
           </div>
 
-          <div className="mt-6 flex items-center justify-between gap-4">
-            <div className="flex gap-2">
-              {outreachItems.map((item, i) => (
+          <div className="flex flex-col justify-center lg:col-span-5">
+            <p className="text-xs font-semibold tracking-[0.2em] text-secondary uppercase">
+              {item.date}
+            </p>
+            <h3 className="mt-4 font-serif text-3xl font-bold leading-tight text-[#fbf8f2] sm:text-4xl">
+              {item.title}
+            </h3>
+            <p className="mt-6 text-lg leading-8 text-[#d0dae2]">{item.description}</p>
+            <div className="mt-8 flex items-center gap-2 text-sm text-[#c2ced8]">
+              <MapPin size={17} className="text-gold" />
+              <span>{item.location}</span>
+            </div>
+
+            <div className="mt-10 flex gap-3">
+              {outreachItems.map((o, i) => (
                 <button
-                  key={item.title}
+                  key={o.title}
                   aria-label={`Go to outreach ${i + 1}`}
                   onClick={() => setIndex(i)}
-                  className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-secondary" : "w-2.5 bg-border hover:bg-secondary/50"}`}
+                  className={`h-1.5 rounded-full transition-all ${i === index ? "w-10 bg-secondary" : "w-5 bg-white/25 hover:bg-white/45"}`}
                 />
               ))}
-            </div>
-            <div className="flex gap-2">
-              <button
-                aria-label="Previous outreach"
-                onClick={prev}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-text transition hover:border-secondary hover:text-secondary"
-              >
-                <ChevronLeft size={20} />
-              </button>
-              <button
-                aria-label="Next outreach"
-                onClick={next}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-text transition hover:border-secondary hover:text-secondary"
-              >
-                <ChevronRight size={20} />
-              </button>
             </div>
           </div>
         </div>

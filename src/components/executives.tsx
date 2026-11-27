@@ -3,42 +3,44 @@ import { executives } from "@/data/site";
 
 export function Executives() {
   return (
-    <section id="executives" className="section-padding bg-bg-alt scroll-mt-24">
-      <div className="container-shell">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.24em] text-secondary uppercase">
-            Leadership
-          </p>
-          <h2 className="mt-4 font-serif text-4xl font-bold tracking-tight text-text sm:text-5xl">
-            Meet the executive team
-          </h2>
-          <p className="mt-5 text-lg leading-8 text-text-muted">
-            The people serving the KNUST chapter and representing ADA students with
-            dedication and integrity.
+    <section id="executives" className="scroll-mt-24 bg-bg-alt">
+      <div className="container-shell section-padding">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-[11px] font-semibold tracking-[0.32em] text-secondary uppercase">
+              Leadership
+            </p>
+            <h2 className="mt-5 font-serif text-[clamp(2.2rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-tight text-text">
+              The people who carry the work forward.
+            </h2>
+          </div>
+          <p className="max-w-md text-base leading-7 text-text-muted lg:col-span-5">
+            The executive team serving the KNUST chapter — representing Ada students with
+            dedication, accountability, and care.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {executives.map((ex) => (
-            <article
-              key={ex.name}
-              className="group border border-border bg-surface p-6 transition hover:-translate-y-1 hover:shadow-[var(--shadow)]"
-            >
-              <div className="flex items-center gap-4">
+            <article key={ex.name} className="group">
+              <div className="relative overflow-hidden bg-surface-muted">
                 <Image
                   src={ex.image}
                   alt={ex.alt}
-                  width={88}
-                  height={88}
-                  className="h-20 w-20 rounded-full object-cover ring-2 ring-border group-hover:ring-secondary/40"
+                  width={600}
+                  height={720}
+                  className="aspect-[4/5] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
                 />
-                <div className="min-w-0">
-                  <h3 className="font-serif text-xl font-semibold leading-snug text-text">
-                    {ex.name}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-secondary">{ex.role}</p>
-                  <p className="text-sm text-text-muted">{ex.institution}</p>
-                </div>
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-primary-deep/20 to-transparent" />
+              </div>
+              <div className="pt-5">
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-secondary uppercase">
+                  {ex.role}
+                </p>
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-text">
+                  {ex.name}
+                </h3>
+                <p className="mt-1 text-sm text-text-muted">{ex.institution}</p>
               </div>
             </article>
           ))}
