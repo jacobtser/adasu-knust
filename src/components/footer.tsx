@@ -77,16 +77,16 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-[linear-gradient(135deg,#2c3e50,#1a2530)] text-white">
-      <div className="container-shell py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="bg-primary-deep text-[#f4f1ea]">
+      <div className="container-shell py-16">
+        <div className="grid gap-12 border-b border-white/10 pb-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1.2fr]">
           <div>
-            <h3 className="font-serif text-xl font-bold">{siteConfig.name} - National</h3>
-            <p className="mt-4 text-white/75">
+            <p className="font-serif text-3xl font-bold">{siteConfig.name}</p>
+            <p className="mt-4 max-w-sm text-base leading-7 text-[#c7d3dd]">
               Empowering student voices, fostering community, and driving positive change
-              in ADA Communities
+              in ADA Communities.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               {socials.map(({ href, icon: Icon, label }) => (
                 <a
                   key={label}
@@ -94,7 +94,7 @@ export function Footer() {
                   aria-label={label}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-secondary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#f4f1ea] transition hover:border-secondary hover:bg-secondary hover:text-white"
                 >
                   <Icon className="h-[18px] w-[18px]" />
                 </a>
@@ -103,8 +103,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-serif text-lg font-semibold">Quick Links</h4>
-            <ul className="mt-4 space-y-2 text-white/80">
+            <h4 className="text-xs font-semibold tracking-[0.2em] text-[#d8c9a7] uppercase">
+              Quick Links
+            </h4>
+            <ul className="mt-5 space-y-3 text-[#d9e1e8]">
               <li>
                 <a href="#" className="hover:text-white">
                   Home
@@ -137,8 +139,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-serif text-lg font-semibold">Resources</h4>
-            <ul className="mt-4 space-y-2 text-white/80">
+            <h4 className="text-xs font-semibold tracking-[0.2em] text-[#d8c9a7] uppercase">
+              Resources
+            </h4>
+            <ul className="mt-5 space-y-3 text-[#d9e1e8]">
               <li>
                 <a
                   href={siteConfig.constitutionUrl}
@@ -178,28 +182,30 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-serif text-lg font-semibold">Newsletter</h4>
-            <p className="mt-4 text-white/75">
+            <h4 className="text-xs font-semibold tracking-[0.2em] text-[#d8c9a7] uppercase">
+              Newsletter
+            </h4>
+            <p className="mt-5 text-[#c7d3dd]">
               Subscribe to our newsletter for updates and announcements.
             </p>
-            <form onSubmit={onNewsletter} className="mt-4 space-y-3">
+            <form onSubmit={onNewsletter} className="mt-5 space-y-3">
               <input
                 type="hidden"
                 name="_subject"
                 value="New ADASU Newsletter Subscription"
               />
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <input
                   type="email"
                   name="email"
                   required
                   placeholder="Your Email"
-                  className="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-white placeholder:text-white/50 outline-none focus:ring-2 focus:ring-secondary"
+                  className="w-full rounded-full border border-white/15 bg-white/5 px-5 py-3 text-white placeholder:text-white/45 outline-none focus:ring-2 focus:ring-secondary"
                 />
                 <button
                   type="submit"
                   disabled={nlStatus === "loading"}
-                  className="rounded-xl bg-secondary px-4 py-2.5 font-semibold text-white transition hover:bg-accent disabled:opacity-70"
+                  className="rounded-full bg-secondary px-6 py-3 font-semibold text-white transition hover:bg-accent disabled:opacity-70"
                 >
                   {nlStatus === "loading" ? (
                     <Loader2 size={18} className="animate-spin" />
@@ -225,8 +231,7 @@ export function Footer() {
           </div>
         </div>
 
-        <hr className="my-8 border-white/15" />
-        <div className="flex flex-col items-center justify-between gap-4 text-sm text-white/75 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-sm text-[#b8c7d3] md:flex-row">
           <p>&copy; 2026 {siteConfig.name} - KNUST Chapter. All rights reserved.</p>
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             <span>Crafted with care by</span>
@@ -234,7 +239,7 @@ export function Footer() {
               href={siteConfig.developer.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-white hover:text-secondary"
+              className="font-semibold text-[#f4f1ea] hover:text-secondary"
             >
               {siteConfig.developer.name}
             </a>
@@ -243,7 +248,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Developer LinkedIn"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/10 hover:bg-secondary"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 hover:border-secondary hover:text-secondary"
             >
               <LinkedInIcon className="h-3.5 w-3.5" />
             </a>
@@ -252,7 +257,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Developer WhatsApp"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/10 hover:bg-secondary"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 hover:border-secondary hover:text-secondary"
             >
               <WhatsAppIcon className="h-3.5 w-3.5" />
             </a>

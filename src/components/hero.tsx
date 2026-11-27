@@ -1,86 +1,113 @@
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function Hero() {
   return (
-    <header className="relative isolate overflow-hidden bg-[#182635] text-white">
-      <div
-        className="absolute inset-0 -z-20 bg-cover bg-center opacity-20"
-        style={{ backgroundImage: "url('/images/1.jpg')" }}
-        aria-hidden="true"
+    <header className="relative isolate overflow-hidden bg-primary-deep text-[#f4f1ea]">
+      <Image
+        src="/images/2.jpg"
+        alt=""
+        fill
+        priority
+        className="-z-20 object-cover object-center opacity-25"
+        sizes="100vw"
       />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,rgba(24,38,53,0.96)_20%,rgba(26,47,68,0.88)_55%,rgba(44,62,80,0.78)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-bg to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,38,53,0.94)_0%,rgba(18,38,53,0.82)_42%,rgba(18,38,53,0.58)_100%)]" />
+      <div className="absolute inset-y-0 right-0 -z-10 hidden w-1/3 bg-[linear-gradient(180deg,rgba(201,162,39,0.14),transparent_60%)] lg:block" />
 
-      <div className="container-shell grid min-h-[92svh] items-end gap-10 pb-16 pt-28 md:grid-cols-[1fr_auto] md:items-center md:pb-24 md:pt-32">
-        <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-white/80 uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-            ADA Students’ Union • KNUST Chapter
-          </p>
-          <h1 className="mt-6 font-serif text-[clamp(2.7rem,8vw,5.6rem)] font-bold leading-[0.95] tracking-tight text-white">
-            Rooted in Ada.
-            <span className="block text-secondary">Rising at KNUST.</span>
+      <div className="container-shell grid min-h-[100svh] gap-12 pb-16 pt-28 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end lg:pb-20 lg:pt-32">
+        <div className="max-w-4xl">
+          <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.24em] text-[#d8c9a7] uppercase">
+            <span className="h-px w-10 bg-gold/70" />
+            KNUST Chapter, Ghana
+          </div>
+
+          <h1 className="mt-7 max-w-4xl font-serif text-[clamp(3rem,7.5vw,6.5rem)] font-bold leading-[0.92] tracking-[-0.03em] text-[#fbfaf7]">
+            The voice of Ada students,
+            <span className="mt-2 block text-secondary">carried with purpose.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/78 sm:text-lg sm:leading-8">
-            The official representative body for Ada students in tertiary institutions
-            across Ghana — building community, championing student welfare, and driving
-            impact from campus to home.
+
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#d9e1e8] sm:text-lg">
+            ADA Students’ Union at KNUST brings students together to advocate for welfare,
+            grow leaders, and create lasting impact in Ada communities across Ghana.
           </p>
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <a
               href="#about"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-7 py-3.5 font-semibold text-white shadow-lg shadow-secondary/25 transition hover:-translate-y-0.5 hover:bg-accent"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-7 py-3.5 font-semibold text-white transition hover:bg-[#176682]"
             >
-              Discover ADASU <ArrowDown size={18} />
+              Explore our union <ArrowRight size={18} />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 font-semibold text-white/90 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 font-semibold text-[#fbfaf7] transition hover:bg-white/10"
             >
-              Get in touch
+              Contact the chapter
             </a>
           </div>
-          <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/15 pt-6 text-sm text-white/75 sm:max-w-lg">
+
+          <dl className="mt-14 grid gap-6 border-t border-white/15 pt-7 sm:grid-cols-3 sm:max-w-2xl">
             <div>
-              <p className="font-serif text-2xl font-semibold text-white">6</p>
-              <p className="mt-1">Executive officers</p>
+              <dt className="text-sm text-[#c7d3dd]">Leadership</dt>
+              <dd className="mt-1 font-serif text-3xl font-semibold text-[#fbfaf7]">
+                6 officers
+              </dd>
             </div>
             <div>
-              <p className="font-serif text-2xl font-semibold text-white">3</p>
-              <p className="mt-1">Core pillars</p>
+              <dt className="text-sm text-[#c7d3dd]">Community focus</dt>
+              <dd className="mt-1 font-serif text-3xl font-semibold text-[#fbfaf7]">
+                Ada &amp; KNUST
+              </dd>
             </div>
             <div>
-              <p className="font-serif text-2xl font-semibold text-white">1</p>
-              <p className="mt-1">United community</p>
+              <dt className="text-sm text-[#c7d3dd]">Mission</dt>
+              <dd className="mt-1 font-serif text-3xl font-semibold text-[#fbfaf7]">
+                Impact
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <div className="relative mx-auto w-full max-w-sm md:mx-0">
-          <div
-            className="absolute -inset-4 rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-sm"
-            aria-hidden="true"
-          />
-          <div className="relative rounded-[1.75rem] border border-white/15 bg-white/10 p-6 backdrop-blur-md">
-            <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-full border-4 border-white/90 bg-white p-3 shadow-2xl sm:h-52 sm:w-52">
-              <Image
-                src="/logo.png"
-                alt="ADA Students Union Logo"
-                width={512}
-                height={512}
-                priority
-                className="h-full w-full rounded-full object-contain"
-              />
+        <aside className="relative">
+          <div className="rounded-[2rem] border border-white/[0.12] bg-white/[0.08] p-6 backdrop-blur-sm sm:p-8">
+            <div className="flex items-center gap-5">
+              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white p-2 shadow-xl">
+                <Image
+                  src="/logo.png"
+                  alt="ADA Students Union Logo"
+                  width={256}
+                  height={256}
+                  priority
+                  className="h-full w-full rounded-full object-contain"
+                />
+              </div>
+              <div>
+                <p className="font-serif text-2xl font-semibold text-[#fbfaf7]">
+                  ADASU-KNUST
+                </p>
+                <p className="mt-1 text-sm leading-6 text-[#c7d3dd]">
+                  Official student body for Ada students at tertiary institutions in
+                  Ghana.
+                </p>
+              </div>
             </div>
-            <p className="mt-6 text-center font-serif text-xl font-semibold text-white">
-              ADA Students Union
-            </p>
-            <p className="mt-1 text-center text-sm text-white/70">
-              Empowering student voices, fostering community, driving change.
-            </p>
+            <div className="mt-8 space-y-4 border-t border-white/[0.12] pt-6 text-sm text-[#d9e1e8]">
+              <p className="flex justify-between gap-4">
+                <span className="text-[#b8c7d3]">Community</span>
+                <span>Strong student connections</span>
+              </p>
+              <p className="flex justify-between gap-4">
+                <span className="text-[#b8c7d3]">Support</span>
+                <span>Welfare &amp; advocacy</span>
+              </p>
+              <p className="flex justify-between gap-4">
+                <span className="text-[#b8c7d3]">Growth</span>
+                <span>Leadership &amp; development</span>
+              </p>
+            </div>
           </div>
-        </div>
+        </aside>
       </div>
     </header>
   );

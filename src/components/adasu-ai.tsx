@@ -157,7 +157,7 @@ export function AdasuAI() {
           setOpen((o) => !o);
           setBadge(false);
         }}
-        className="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#3498db,#2c3e50)] text-white shadow-xl shadow-secondary/30 transition hover:scale-105"
+        className="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#1f7ea8,#1b3448)] text-white shadow-xl shadow-secondary/30 transition hover:scale-105"
       >
         {open ? <X size={24} /> : <Bot size={26} />}
         {!open && badge && (
@@ -177,7 +177,7 @@ export function AdasuAI() {
         }`}
         style={{ height: "min(38rem, calc(100dvh - 7.5rem))" }}
       >
-        <div className="flex items-center gap-3 bg-[linear-gradient(135deg,#2c3e50,#3498db)] px-4 py-3 text-white">
+        <div className="flex items-center gap-3 bg-[linear-gradient(135deg,#1b3448,#1f7ea8)] px-4 py-3 text-white">
           <Image
             src="/logo.png"
             alt="ADASU logo"
@@ -215,7 +215,7 @@ export function AdasuAI() {
               className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                 m.role === "bot"
                   ? "bg-surface text-text shadow-sm [&_a]:font-semibold [&_a]:text-secondary [&_a]:underline [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1"
-                  : "ml-auto bg-[linear-gradient(135deg,#3498db,#2c3e50)] text-white"
+                  : "ml-auto bg-[linear-gradient(135deg,#1f7ea8,#1b3448)] text-white"
               }`}
               dangerouslySetInnerHTML={{ __html: m.html }}
             />

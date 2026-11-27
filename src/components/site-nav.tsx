@@ -126,7 +126,7 @@ export function SiteNav() {
 
       <aside
         aria-label="Site menu"
-        className={`fixed inset-y-0 left-0 z-[70] w-[min(100vw,860px)] overflow-hidden bg-[linear-gradient(160deg,#2c3e50,#1a2530)] text-white shadow-2xl transition-transform duration-300 ${
+        className={`fixed inset-y-0 left-0 z-[70] w-[min(100vw,860px)] overflow-hidden bg-[linear-gradient(160deg,#1b3448,#122635)] text-white shadow-2xl transition-transform duration-300 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
