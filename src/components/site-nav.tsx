@@ -39,6 +39,7 @@ export function SiteNav() {
   const { theme, toggleTheme, mounted } = useTheme();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<NavItemId>("executives");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -60,29 +61,59 @@ export function SiteNav() {
       window.removeEventListener("adasu:open-sidebar", handler as EventListener);
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const close = () => setOpen(false);
 
   return (
     <>
-      <div className="fixed left-4 top-4 z-50 flex items-center gap-2">
-        <button
-          aria-label="Open menu"
-          onClick={() => setOpen(true)}
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-deep/90 text-white shadow-lg backdrop-blur transition hover:bg-secondary"
-        >
-          <Menu size={20} />
-        </button>
-      </div>
+      <div
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled ? "bg-surface/85 shadow-sm backdrop-blur-md" : "bg-transparent"
+        }`}
+      >
+        <div className="container-shell flex h-16 items-center justify-between gap-4">
+          <button
+            aria-label="Open menu"
+            onClick={() => setOpen(true)}
+            className={`flex h-11 w-11 items-center justify-center rounded-full transition ${
+              scrolled
+                ? "bg-primary-deep text-white hover:bg-secondary"
+                : "bg-primary-deep/90 text-white shadow-lg backdrop-blur hover:bg-secondary"
+            }`}
+          >
+            <Menu size={20} />
+          </button>
 
-      <div className="fixed right-4 top-4 z-50">
-        <button
-          aria-label="Toggle dark mode"
-          aria-pressed={mounted && theme === "dark"}
-          onClick={toggleTheme}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/90 text-text shadow-lg backdrop-blur transition hover:border-secondary hover:text-secondary"
-        >
-          {mounted && theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-        </button>
+          <a
+            href="#"
+            className={`font-serif text-sm font-semibold tracking-wide transition-opacity duration-300 sm:text-base ${
+              scrolled
+                ? "text-text opacity-100"
+                : "text-white opacity-0 pointer-events-none"
+            }`}
+          >
+            ADASU-KNUST
+          </a>
+
+          <button
+            aria-label="Toggle dark mode"
+            aria-pressed={mounted && theme === "dark"}
+            onClick={toggleTheme}
+            className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
+              scrolled
+                ? "border-border bg-surface text-text hover:border-secondary hover:text-secondary"
+                : "border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/20"
+            }`}
+          >
+            {mounted && theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+        </div>
       </div>
 
       {open && (
